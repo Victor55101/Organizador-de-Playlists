@@ -13,7 +13,11 @@ export function arrange(rows, globalRules, scoped, minutes) {
         if(right == null && left != null) return -1
         delta=(left ?? 0)-(right ?? 0)
       } else {
-        delta=a[rule.key].localeCompare(b[rule.key],'es',{numeric:true,sensitivity:'base'})
+        const value=t=>rule.key==='artist'?(t.primary||t.artist):t[rule.key]
+        const left=value(a), right=value(b)
+        if(!left && right) return 1
+        if(!right && left) return -1
+        delta=rule.key==='track'?((a.disc||1)-(b.disc||1) || (left||0)-(right||0)):String(left||'').localeCompare(String(right||''),'es',{numeric:true,sensitivity:'base'})
       }
       if(delta) return rule.desc ? -delta : delta
     }
