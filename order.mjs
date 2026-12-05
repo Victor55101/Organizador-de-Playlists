@@ -1,6 +1,6 @@
 export function scopeKey(track, kind) {
   if(kind === 'artist') return 'artist:'+ (track.primaryId || track.artist)
-  return 'album:'+ (track.albumId || JSON.stringify([track.artist,track.album]))
+  return 'album:'+ JSON.stringify([scopeKey(track,'artist'),track.albumId || track.album])
 }
 
 export function arrange(rows, globalRules, scoped, minutes) {
